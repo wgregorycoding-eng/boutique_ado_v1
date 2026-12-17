@@ -28,7 +28,10 @@ SECRET_KEY = "django-insecure-d07l*ge@*)$ii@&h2sut(j(z-8m&)pe9fw&ysa4w2z9ro_x34x
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    '127.0.0.1',
+    'localhost',
+    ]
 
 
 # Application definition
@@ -79,10 +82,6 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "django.template.context_processors.media",
                 "bag.contexts.bag_contents",
-            ],
-            "built_ins": [
-                "crispy_forms.templatetags.crispy_forms_tags",
-                "crispy_forms.templatetags.crispy_forms_field",
             ],
         },
     },
@@ -168,6 +167,7 @@ STANDARD_DELIVERY_PERCENTAGE = 10
 STRIPE_CURRENCY = "usd"
 STRIPE_PUBLIC_KEY = os.getenv("STRIPE_PUBLIC_KEY", "")
 STRIPE_SECRET_KEY = os.getenv("STRIPE_SECRET_KEY", "")
+STRIPE_WH_SECRET = os.getenv("STRIPE_WH_SECRET", "")
 
 CRISPY_TEMPLATE_PACK = "bootstrap4"
 
