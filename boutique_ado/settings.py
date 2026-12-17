@@ -37,22 +37,27 @@ ALLOWED_HOSTS = [
 # Application definition
 
 INSTALLED_APPS = [
-    "django.contrib.admin",
-    "django.contrib.auth",
-    "django.contrib.contenttypes",
-    "django.contrib.sessions",
-    "django.contrib.messages",
-    "django.contrib.staticfiles",
-    "django.contrib.sites",
-    "allauth",
-    "allauth.account",
-    "allauth.socialaccount",
-    "home",
-    "products",
-    "bag",
-    "checkout",
-    "crispy_forms",
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'django.contrib.sites',
+    'allauth',
+    'allauth.account',
+    'allauth.socialaccount',
+    'products',
+    'bag',
+    'checkout',
+    'profiles',
+    'home',
+
+    # Other
+    'crispy_forms',
+    'django_countries',
 ]
+
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
