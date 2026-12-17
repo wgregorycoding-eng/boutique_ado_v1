@@ -5,6 +5,8 @@ from django.db.models import Sum
 from django.conf import settings
 
 from products.models import Product
+from django_countries.fields import CountryField
+
 
 
 class Order(models.Model):
@@ -24,6 +26,7 @@ class Order(models.Model):
     grand_total = models.DecimalField(max_digits=10, decimal_places=2, null=False, default=0)
     original_bag = models.TextField(null=False, blank=False, default='')
     stripe_pid = models.CharField(max_length=254, null=False, blank=False, default='')
+    country = CountryField(blank_label='Country *', null=False, blank=False)
 
 
     def _generate_order_number(self):

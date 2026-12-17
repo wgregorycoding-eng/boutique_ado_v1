@@ -7,6 +7,7 @@ cryptography==50.0.2
 defusedxml==0.7.1
 Django==3.2.25
 django-allauth==0.50.0
+django-countries==7.2.1
 django-crispy-forms==1.14.0
 idna==3.20
 oauthlib==4.0.1
@@ -17,6 +18,9 @@ python3-openid==3.2.0
 pytz==2026.6
 requests==2.34.2
 requests-oauthlib==2.0.0
+setuptools==75.8.0
 sqlparse==0.6.1
+stripe==17.1.0
+typing_extensions==4.16.0
 tzdata==2026.6
 urllib3==2.8.0

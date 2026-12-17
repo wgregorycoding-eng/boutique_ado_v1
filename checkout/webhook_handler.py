@@ -1,4 +1,5 @@
 from django.http import HttpResponse
+from django.conf import settings
 from .models import Order, OrderLineItem
 from products.models import Product
 
@@ -31,6 +32,7 @@ class StripeWH_Handler:
         save_info = intent.metadata.save_info
 
         # Get the Charge object
+        stripe.api_key = settings.STRIPE_SECRET_KEY
         stripe_charge = stripe.Charge.retrieve(
             intent.latest_charge
         )
@@ -86,6 +88,7 @@ class StripeWH_Handler:
                     street_address1=shipping_details.address.line1,
                     street_address2=shipping_details.address.line2,
                     county=shipping_details.address.state,
+                    grand_total=grand_total,
                     original_bag=bag,
                     stripe_pid=pid,
                 )
